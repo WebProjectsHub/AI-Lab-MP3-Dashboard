@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -14,8 +15,15 @@
   color: #e8eef8;
 }
 * { box-sizing: border-box; }
-body { margin: 0; padding: 22px 14px; min-height: 100vh; }
-main { max-width: 560px; margin: 25px auto; }
+body {
+  margin: 0;
+  padding: 22px 14px;
+  min-height: 100vh;
+}
+main {
+  max-width: 520px;
+  margin: 25px auto;
+}
 header { margin-bottom: 25px; }
 h1 { font-size: 25px; margin-bottom: 6px; }
 .subtitle { color: #9eacc1; font-size: 14px; }
@@ -27,48 +35,55 @@ h1 { font-size: 25px; margin-bottom: 6px; }
   margin-bottom: 16px;
 }
 h2 { font-size: 17px; margin: 0 0 16px; }
-label { display: block; font-size: 13px; color: #b8c6d9; margin: 13px 0 7px; }
-input, textarea {
-  width: 100%; padding: 13px; border: 1px solid #40516a;
-  border-radius: 8px; background: #101827; color: white;
-  font-size: 15px; font-family: Arial, sans-serif;
+label {
+  display: block;
+  font-size: 13px;
+  color: #b8c6d9;
+  margin: 13px 0 7px;
 }
-textarea { min-height: 105px; resize: vertical; line-height: 1.45; }
+input {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #40516a;
+  border-radius: 8px;
+  background: #101827;
+  color: white;
+  font-size: 15px;
+}
 button {
-  width: 100%; padding: 13px; margin-top: 13px; border: 0;
-  border-radius: 8px; background: #3979e8; color: white;
-  font-size: 15px; font-weight: bold; cursor: pointer;
+  width: 100%;
+  padding: 13px;
+  margin-top: 13px;
+  border: 0;
+  border-radius: 8px;
+  background: #3979e8;
+  color: white;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
 }
 button.secondary { background: #35465f; }
-button.small-button { width: auto; padding: 9px 12px; margin: 0; font-size: 13px; }
-button.remove-button { background: #633b49; }
 button:disabled { opacity: .5; cursor: wait; }
-#message, #loginMessage {
-  font-size: 13px; color: #a9c9ff; margin-top: 12px; overflow-wrap: anywhere;
+#message {
+  font-size: 13px;
+  color: #a9c9ff;
+  margin-top: 12px;
+  overflow-wrap: anywhere;
 }
-.url-row { display: flex; align-items: center; gap: 8px; margin-top: 9px; }
-.url-row input { min-width: 0; }
-.url-row button { flex: 0 0 auto; }
-.url-actions { display: flex; gap: 9px; flex-wrap: wrap; margin-top: 10px; }
-.url-actions button { flex: 1 1 150px; }
-.helper { color: #9eacc1; font-size: 12px; line-height: 1.45; margin-top: 7px; }
-.divider { border: 0; border-top: 1px solid #34445a; margin: 19px 0; }
-.job { border-top: 1px solid #34445a; padding: 13px 0; overflow-wrap: anywhere; font-size: 13px; }
+.job {
+  border-top: 1px solid #34445a;
+  padding: 13px 0;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+}
 .job:first-child { border-top: 0; }
 .job-status { font-weight: bold; margin: 7px 0; }
-.pending, .queued { color: #f4c66b; }
-.processing, .downloading { color: #79b8ff; }
+.pending { color: #f4c66b; }
+.processing { color: #79b8ff; }
 .completed { color: #6fdda0; }
-.failed, .error { color: #ff8585; }
+.failed { color: #ff8585; }
 .small { color: #9eacc1; font-size: 12px; }
 .hidden { display: none; }
-@media (max-width: 420px) {
-  body { padding: 14px 10px; }
-  main { margin: 12px auto; }
-  .panel { padding: 15px; }
-  .url-row { align-items: stretch; }
-  .url-row button { padding-left: 10px; padding-right: 10px; }
-}
 </style>
 </head>
 
@@ -82,36 +97,23 @@ button:disabled { opacity: .5; cursor: wait; }
 <section class="panel" id="loginPanel">
   <h2>Account Login</h2>
   <label for="email">Email address</label>
-  <input id="email" type="email" autocomplete="username" placeholder="Your Firebase account email">
+  <input id="email" type="email" autocomplete="username"
+         placeholder="Your Firebase account email">
   <label for="password">Password</label>
-  <input id="password" type="password" autocomplete="current-password" placeholder="Your password">
+  <input id="password" type="password" autocomplete="current-password"
+         placeholder="Your password">
   <button id="loginButton">Sign in</button>
-  <div id="loginMessage" role="status" aria-live="polite"></div>
+  <div id="loginMessage"></div>
 </section>
 
 <section class="panel hidden" id="appPanel">
-  <h2>Submit YouTube videos</h2>
-  <div class="helper">Add links individually, or paste several links below (one per line). Each accepted link is submitted as a separate conversion job.</div>
-
-  <label>Video links</label>
-  <div id="urlRows">
-    <div class="url-row">
-      <input class="youtube-url" type="url" inputmode="url" placeholder="https://www.youtube.com/watch?v=..." aria-label="YouTube video URL 1">
-    </div>
-  </div>
-  <div class="url-actions">
-    <button class="secondary" type="button" id="addUrlButton">+ Add another link</button>
-    <button class="secondary" type="button" id="clearUrlsButton">Clear links</button>
-  </div>
-
-  <hr class="divider">
-  <label for="bulkUrls">Paste multiple links</label>
-  <textarea id="bulkUrls" placeholder="Paste YouTube links here, one link per line"></textarea>
-  <button class="secondary" type="button" id="addBulkButton">Add pasted links to list</button>
-
-  <div id="message" role="status" aria-live="polite"></div>
-  <button id="submitButton">Submit all conversion jobs</button>
+  <h2>Submit a YouTube video</h2>
+  <label for="youtubeUrl">YouTube video URL</label>
+  <input id="youtubeUrl" type="url"
+         placeholder="https://www.youtube.com/watch?v=...">
+  <button id="submitButton">Submit conversion job</button>
   <button class="secondary" id="logoutButton">Sign out</button>
+  <div id="message"></div>
 </section>
 
 <section class="panel hidden" id="jobsPanel">
@@ -123,12 +125,14 @@ button:disabled { opacity: .5; cursor: wait; }
 <script type="module">
 import { initializeApp } from
   "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+
 import {
   getAuth,
   signInWithEmailAndPassword,
   signOut,
   onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
 import {
   getDatabase,
   ref,
@@ -157,63 +161,8 @@ const message = document.getElementById("message");
 const jobsList = document.getElementById("jobsList");
 const loginButton = document.getElementById("loginButton");
 const submitButton = document.getElementById("submitButton");
-const urlRows = document.getElementById("urlRows");
-const bulkUrls = document.getElementById("bulkUrls");
 
 let stopJobsListener = null;
-
-function addUrlRow(value = "") {
-  const row = document.createElement("div");
-  row.className = "url-row";
-
-  const input = document.createElement("input");
-  input.className = "youtube-url";
-  input.type = "url";
-  input.inputMode = "url";
-  input.placeholder = "https://www.youtube.com/watch?v=...";
-  input.setAttribute("aria-label", "YouTube video URL");
-  input.value = value;
-  row.appendChild(input);
-
-  const remove = document.createElement("button");
-  remove.type = "button";
-  remove.className = "small-button remove-button";
-  remove.textContent = "Remove";
-  remove.setAttribute("aria-label", "Remove this URL field");
-  remove.addEventListener("click", () => {
-    row.remove();
-    if (!urlRows.querySelector(".youtube-url")) addUrlRow();
-  });
-  row.appendChild(remove);
-  urlRows.appendChild(row);
-}
-
-function collectEnteredUrls() {
-  const rowUrls = [...urlRows.querySelectorAll(".youtube-url")]
-    .map(input => input.value.trim())
-    .filter(Boolean);
-  const pastedUrls = bulkUrls.value
-    .split(/\s+/)
-    .map(value => value.trim())
-    .filter(Boolean);
-  return [...rowUrls, ...pastedUrls];
-}
-
-function validateYouTubeUrl(value) {
-  let parsed;
-  try {
-    parsed = new URL(value);
-  } catch {
-    return false;
-  }
-
-  const host = parsed.hostname.toLowerCase();
-  const validHosts = [
-    "youtube.com", "www.youtube.com", "m.youtube.com",
-    "youtu.be", "www.youtube-nocookie.com"
-  ];
-  return parsed.protocol === "https:" && validHosts.includes(host);
-}
 
 function showSignedIn(user) {
   loginPanel.classList.toggle("hidden", !!user);
@@ -228,17 +177,22 @@ function showSignedIn(user) {
   }
 
   if (stopJobsListener) stopJobsListener();
+
   const jobsQuery = query(ref(db, "jobs"), limitToLast(30));
 
   stopJobsListener = onValue(jobsQuery, snapshot => {
     jobsList.replaceChildren();
+
     if (!snapshot.exists()) {
       jobsList.textContent = "No conversion jobs yet.";
       return;
     }
 
     const jobs = [];
-    snapshot.forEach(child => jobs.push({ id: child.key, ...child.val() }));
+    snapshot.forEach(child => {
+      jobs.push({ id: child.key, ...child.val() });
+    });
+
     jobs.reverse().forEach(job => {
       const item = document.createElement("div");
       item.className = "job";
@@ -247,9 +201,9 @@ function showSignedIn(user) {
       url.textContent = job.url || "No URL recorded";
 
       const status = document.createElement("div");
-      const statusText = String(job.status || "unknown");
-      status.className = "job-status " + statusText.toLowerCase().replace(/[^a-z0-9_-]/g, "");
-      status.textContent = "Status: " + statusText;
+      status.className = "job-status " +
+        String(job.status || "unknown").toLowerCase();
+      status.textContent = "Status: " + (job.status || "unknown");
 
       const date = document.createElement("div");
       date.className = "small";
@@ -268,6 +222,7 @@ function showSignedIn(user) {
 loginButton.addEventListener("click", async () => {
   const email = document.getElementById("email").value.trim();
   const password = document.getElementById("password").value;
+
   if (!email || !password) {
     loginMessage.textContent = "Enter your email and password.";
     return;
@@ -275,6 +230,7 @@ loginButton.addEventListener("click", async () => {
 
   loginButton.disabled = true;
   loginMessage.textContent = "Signing in...";
+
   try {
     await signInWithEmailAndPassword(auth, email, password);
     loginMessage.textContent = "";
@@ -285,106 +241,60 @@ loginButton.addEventListener("click", async () => {
   }
 });
 
-document.getElementById("addUrlButton").addEventListener("click", () => {
-  addUrlRow();
-  const inputs = urlRows.querySelectorAll(".youtube-url");
-  inputs[inputs.length - 1].focus();
-});
-
-document.getElementById("clearUrlsButton").addEventListener("click", () => {
-  urlRows.replaceChildren();
-  addUrlRow();
-  bulkUrls.value = "";
-  message.textContent = "Link list cleared.";
-});
-
-document.getElementById("addBulkButton").addEventListener("click", () => {
-  const pasted = bulkUrls.value.split(/\s+/).map(value => value.trim()).filter(Boolean);
-  if (!pasted.length) {
-    message.textContent = "Paste one or more links first.";
-    return;
-  }
-  const existing = [...urlRows.querySelectorAll(".youtube-url")]
-    .map(input => input.value.trim()).filter(Boolean);
-  const combined = [...existing, ...pasted];
-  urlRows.replaceChildren();
-  combined.forEach(value => addUrlRow(value));
-  if (!combined.length) addUrlRow();
-  bulkUrls.value = "";
-  message.textContent = `${pasted.length} pasted link(s) added to the list. Review them before submitting.`;
-});
-
 submitButton.addEventListener("click", async () => {
-  const enteredUrls = collectEnteredUrls();
-  if (!enteredUrls.length) {
-    message.textContent = "Add at least one YouTube link.";
+  const url = document.getElementById("youtubeUrl").value.trim();
+
+  let parsed;
+  try {
+    parsed = new URL(url);
+  } catch {
+    message.textContent = "Enter a valid YouTube URL.";
     return;
   }
+
+  const host = parsed.hostname.toLowerCase();
+  const validHost = [
+    "youtube.com", "www.youtube.com",
+    "m.youtube.com", "youtu.be", "www.youtube-nocookie.com"
+  ];
+
+  if (parsed.protocol !== "https:" || !validHost.includes(host)) {
+    message.textContent = "Please enter an HTTPS YouTube video URL.";
+    return;
+  }
+
   if (!auth.currentUser) {
     message.textContent = "Please sign in again.";
     return;
   }
 
-  const invalid = enteredUrls.filter(url => !validateYouTubeUrl(url));
-  if (invalid.length) {
-    message.textContent = `${invalid.length} link(s) are invalid. Correct or remove them before submitting.`;
-    return;
-  }
-
-  // Remove exact duplicates while preserving the original order.
-  const uniqueUrls = [...new Set(enteredUrls)];
-  const duplicateCount = enteredUrls.length - uniqueUrls.length;
-
   submitButton.disabled = true;
-  document.getElementById("addUrlButton").disabled = true;
-  document.getElementById("addBulkButton").disabled = true;
-  message.textContent = `Submitting ${uniqueUrls.length} job(s)...`;
+  message.textContent = "Submitting job...";
 
-  let submitted = 0;
-  const failures = [];
   try {
-    // Keep the existing Firebase queue schema: one individual job per URL.
-    for (const url of uniqueUrls) {
-      try {
-        const newJob = push(ref(db, "jobs"));
-        await set(newJob, {
-          url: url,
-          status: "pending",
-          createdAt: Date.now(),
-          submittedBy: auth.currentUser.uid
-        });
-        submitted++;
-        message.textContent = `Submitting jobs... ${submitted} of ${uniqueUrls.length}`;
-      } catch (error) {
-        failures.push({ url, error: error.message });
-      }
-    }
+    const newJob = push(ref(db, "jobs"));
 
-    if (submitted === uniqueUrls.length) {
-      message.textContent = `Successfully submitted ${submitted} job(s).` +
-        (duplicateCount ? ` Ignored ${duplicateCount} duplicate link(s).` : "");
-      urlRows.replaceChildren();
-      addUrlRow();
-      bulkUrls.value = "";
-    } else {
-      // Retain only failed links so a retry does not resubmit successful jobs.
-      urlRows.replaceChildren();
-      failures.forEach(item => addUrlRow(item.url));
-      if (!failures.length) addUrlRow();
-      bulkUrls.value = "";
-      message.textContent = `Submitted ${submitted} of ${uniqueUrls.length} job(s). ${failures.length} failed. Only the failed links remain in the list for retry.`;
-      console.error("Some Firebase job submissions failed:", failures);
-    }
+    await set(newJob, {
+      url: url,
+      status: "pending",
+      createdAt: Date.now(),
+      submittedBy: auth.currentUser.uid
+    });
+
+    document.getElementById("youtubeUrl").value = "";
+    message.textContent = "Job submitted successfully.";
+  } catch (error) {
+    message.textContent = "Submission failed: " + error.message;
   } finally {
     submitButton.disabled = false;
-    document.getElementById("addUrlButton").disabled = false;
-    document.getElementById("addBulkButton").disabled = false;
   }
 });
 
-document.getElementById("logoutButton").addEventListener("click", async () => {
-  await signOut(auth);
-});
+document.getElementById("logoutButton").addEventListener("click",
+  async () => {
+    await signOut(auth);
+  }
+);
 
 onAuthStateChanged(auth, user => showSignedIn(user));
 </script>
