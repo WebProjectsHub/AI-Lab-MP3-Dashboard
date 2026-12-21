@@ -168,7 +168,11 @@
   <main>
     <header>
       <h1>AI Lab | MP3 Agent</h1>
-      <div class="subtitle">Remote YouTube download and MP3 conversion <sup><i>v_01.0</i></sup></div>
+      <div class="subtitle">Remote YouTube download and MP3 conversion<br> 
+      <sup><i>v01 - Dec 2026</i></sup>
+
+      </div>
+
     </header>
 
     <!-- Shared login panel -->
@@ -401,6 +405,8 @@
       await set(newJob, {
         url: url,
         status: "pending",
+        downloadAttempts: 0,
+        maxDownloadAttempts: 3,
         createdAt: Date.now(),
         submittedBy: auth.currentUser.uid
       });
@@ -454,7 +460,43 @@
             ? "Submitted: " + new Date(job.createdAt).toLocaleString()
             : "";
 
-          item.append(url, status, date);
+          const attempts = document.createElement("div");
+          attempts.className = "small";
+          const used = Number(job.downloadAttempts || 0);
+          const maximum = Number(job.maxDownloadAttempts || 3);
+          attempts.textContent = `Download attempts: ${used}/${maximum}`;
+
+          item.append(url, status, date, attempts);
+
+          if (statusText.toLowerCase() === "failed" && job.url) {
+            const resubmit = document.createElement("button");
+            resubmit.type = "button";
+            resubmit.className = "secondary small-button";
+            resubmit.textContent = "Resubmit as new job";
+            resubmit.addEventListener("click", async () => {
+              resubmit.disabled = true;
+              try {
+                await submitJob(job.url);
+                resubmit.textContent = "New job submitted";
+              } catch (error) {
+                resubmit.disabled = false;
+                resubmit.textContent = "Resubmit as new job";
+                const failure = document.createElement("div");
+                failure.className = "small failed";
+                failure.textContent = "Resubmission failed: " + error.message;
+                item.appendChild(failure);
+              }
+            });
+            item.appendChild(resubmit);
+          }
+
+          if (job.error) {
+            const error = document.createElement("div");
+            error.className = "small failed";
+            error.textContent = "Last error: " + String(job.error).slice(0, 500);
+            item.appendChild(error);
+          }
+
           jobsList.appendChild(item);
         });
       }, error => {
